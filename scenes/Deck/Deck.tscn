@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dbgwvlsy6ybtb"]
+
+[ext_resource type="Script" uid="uid://cmx4khf4kylyk" path="res://scenes/Deck/Deck.gd" id="1_4aha5"]
+
+[node name="Deck" type="Panel" unique_id=1647814992]
+offset_left = 355.0
+offset_right = 1920.0
+offset_bottom = 360.0
+script = ExtResource("1_4aha5")
+
+[node name="CardDeck" type="Control" parent="." unique_id=529312104]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1798252217]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardPoiDeck" type="HBoxContainer" parent="ScrollContainer" unique_id=48887403]
+layout_mode = 2

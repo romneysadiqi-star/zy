@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://m2rer3gldxk2"]
+
+[ext_resource type="Script" uid="uid://dc5l12apx60v1" path="res://scenes/Main/Main.gd" id="1_8llo8"]
+[ext_resource type="PackedScene" uid="uid://dsulfsdbc1x0e" path="res://scenes/Card/Card.tscn" id="1_bvmdu"]
+[ext_resource type="PackedScene" uid="uid://dbgwvlsy6ybtb" path="res://scenes/Deck/Deck.tscn" id="2_owiiy"]
+
+[node name="Main" type="Node2D" unique_id=1515530471 node_paths=PackedStringArray("scene_1", "scene_2", "scene_3")]
+script = ExtResource("1_8llo8")
+scene_1 = NodePath("Deck")
+scene_2 = NodePath("Deck2")
+scene_3 = NodePath("Deck3")
+maxRandomItemNum = 1
+minRandomItemNum = 4
+
+[node name="Control" type="Control" parent="." unique_id=625961619]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Card" parent="." unique_id=243407634 node_paths=PackedStringArray("follow_target") instance=ExtResource("1_bvmdu")]
+currentCardState = 0
+follow_target = NodePath("../Control")
+
+[node name="Deck" parent="." unique_id=1647814992 instance=ExtResource("2_owiiy")]
+
+[node name="Deck2" parent="." unique_id=1644531294 instance=ExtResource("2_owiiy")]
+offset_top = 360.0
+offset_bottom = 720.0
+
+[node name="Deck3" parent="." unique_id=1277295574 instance=ExtResource("2_owiiy")]
+offset_top = 720.0
+offset_bottom = 1080.0
+
+[node name="Button" type="Button" parent="." unique_id=973105967]
+offset_left = 124.0
+offset_top = 525.0
+offset_right = 224.0
+offset_bottom = 625.0
+size_flags_horizontal = 0
+theme_override_font_sizes/font_size = 24
+text = "抽卡"
+
+[connection signal="button_down" from="Button" to="." method="get_some_card"]
