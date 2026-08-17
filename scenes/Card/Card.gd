@@ -22,6 +22,8 @@ enum cardState{following,dargging}
 @export var currentCardState = cardState.following
 @export var follow_target:Node
 
+var whichDeckMouseIn
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass # Replace with function body.
@@ -36,7 +38,9 @@ func _process(delta: float) -> void:
 			
 			var mouse_position = get_global_mouse_position()
 			var nodes = get_tree().get_nodes_in_group("CardDropable")
-			
+			for node in nodes:
+				if node.get_global_rect().has_point(mouse_position) && node.visible==true:
+					whichDeckMouseIn=node
 			
 		cardState.following:
 			if follow_target != null:
@@ -50,10 +54,16 @@ func _process(delta: float) -> void:
 
 func _on_button_button_down() -> void:
 	currentCardState = cardState.dargging
+	if follow_target != null:
+		follow_target.queue_free()
 	pass
 
 
 func _on_button_button_up() -> void:
+	if whichDeckMouseIn != null:
+		whichDeckMouseIn.add_card(self)
+	else:
+		preDeck.add_card(self)
 	currentCardState = cardState.following
 	pass
 	

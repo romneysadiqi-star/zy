@@ -25,6 +25,8 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="Card" parent="." unique_id=243407634 node_paths=PackedStringArray("follow_target") instance=ExtResource("1_bvmdu")]
+visible = false
+anchors_preset = 0
 follow_target = NodePath("../Control")
 
 [node name="Deck" parent="." unique_id=1647814992 groups=["CardDropable"] instance=ExtResource("2_owiiy")]

@@ -3,4 +3,7 @@
 [node name="CardBackground" type="Control" unique_id=1487244884]
 custom_minimum_size = Vector2(240, 340)
 layout_mode = 3
-anchors_preset = 0
+anchor_right = 0.125
+anchor_bottom = 0.31500003
+offset_right = -240.0
+offset_bottom = -340.20004

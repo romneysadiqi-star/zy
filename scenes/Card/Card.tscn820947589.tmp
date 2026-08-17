@@ -1,0 +1,82 @@
+[gd_scene format=3 uid="uid://dsulfsdbc1x0e"]
+
+[ext_resource type="Script" uid="uid://r3r2lko03enp" path="res://scenes/Card/Card.gd" id="1_amkm0"]
+[ext_resource type="Texture2D" uid="uid://bvi7wduhnnqvk" path="res://icon.svg" id="1_ywscy"]
+[ext_resource type="StyleBox" uid="uid://d2d7nan4er7g1" path="res://assets/Color/card_button_hover_color.tres" id="2_4e1nc"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_amkm0"]
+draw_center = false
+
+[sub_resource type="Theme" id="Theme_amkm0"]
+Button/styles/hover = ExtResource("2_4e1nc")
+Button/styles/hover_pressed = ExtResource("2_4e1nc")
+Button/styles/normal = SubResource("StyleBoxFlat_amkm0")
+Button/styles/pressed = ExtResource("2_4e1nc")
+
+[node name="Card" type="Control" unique_id=243407634]
+layout_mode = 3
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 3
+script = ExtResource("1_amkm0")
+
+[node name="Control" type="Panel" parent="." unique_id=493581511]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 200.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=1328870473]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = 235.0
+offset_bottom = 335.0
+
+[node name="ItemImg" type="TextureRect" parent="Control/ColorRect" unique_id=977083830]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -90.0
+offset_top = 20.0
+offset_right = 90.0
+offset_bottom = 200.0
+grow_horizontal = 2
+texture = ExtResource("1_ywscy")
+expand_mode = 1
+stretch_mode = 3
+
+[node name="Name" type="Label" parent="Control/ColorRect" unique_id=1621194321]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 15.0
+offset_top = -150.0
+offset_right = -15.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "卡牌名称"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=1390367468]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_amkm0")
+
+[connection signal="button_down" from="Control/Button" to="." method="_on_button_button_down"]
+[connection signal="button_up" from="Control/Button" to="." method="_on_button_button_up"]
